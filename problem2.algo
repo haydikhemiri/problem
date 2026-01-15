@@ -1,0 +1,82 @@
+ALGORITHM dot_product
+VAR
+    i : INTEGER
+BEGIN
+    dot := 0
+    FOR i FROM 1 TO n DO
+        dot := dot + v1[i] * v2[i]
+    END FOR
+END
+ALGORITHM check_orthogonal_vectors_function
+VAR
+    n, m : INTEGER
+    i, j : INTEGER
+    v1, v2 : ARRAY[1..100] OF FLOAT
+    dot : FLOAT
+BEGIN
+    WRITE("Enter number of vector  ")
+    Read(n) 
+    FOR i FROM 1 TO n DO
+    Write("Enter size of vector")
+        Read(m)
+        Write("Enter elements of vector v1: ")
+        FOR j FROM 1 TO m DO
+            Read(v1[j])
+        END FOR
+        Write("Enter elements of vector v2: ")
+        FOR j FROM 1 TO m DO
+            Read(v2[j])
+        END FOR
+
+        dot_product(v1, v2, m)
+
+        IF dot = 0 THEN
+            Write( "Vectors ", i, " are orthogonal.")
+        ELSE
+            Write("Vectors ", i, " are not orthogonal.")
+        END IF
+    END FOR
+END
+
+ALGORITHM dot_product_function
+FUNCTION dot_product(v1 : ARRAY OF FLOAT, v2 : ARRAY OF FLOAT, n : INTEGER) :FLOAT
+VAR
+    i : INTEGER
+    sum : FLOAT
+BEGIN
+    sum := 0
+    FOR i FROM 1 TO n DO
+        sum := sum + v1[i] * v2[i]
+    END FOR
+    RETURN sum
+END
+ALGORITHM check_orthogonal_vectors_function
+VAR
+    n, m : INTEGER
+    i, j : INTEGER
+    v1, v2 : ARRAY[1..100] OF FLOAT
+    dot : FLOAT
+BEGIN
+    WRITE("Enter number of vector  ")
+    Read(n) 
+    FOR i FROM 1 TO n DO
+    Write("Enter size of vector")
+        Read(m)
+        Write("Enter elements of vector v1: ")
+        FOR j FROM 1 TO m DO
+            Read(v1[j])
+        END FOR
+        Write("Enter elements of vector v2: ")
+        FOR j FROM 1 TO m DO
+            Read(v2[j])
+        END FOR
+
+        dot := dot_product(v1, v2, m)
+
+        IF dot = 0 THEN
+            Write( "Vectors ", i, " are orthogonal.")
+        ELSE
+            Write("Vectors ", i, " are not orthogonal.")
+        END IF
+    END FOR
+END

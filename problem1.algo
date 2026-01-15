@@ -1,0 +1,38 @@
+ALGORITHM SumOfDistinctElements
+VAR
+    set1, set2 : ARRAY[1..100] OF INTEGER
+    n1, n2 : INTEGER       
+    i, j,sum : INTEGER
+    isDistinct : BOOLEAN
+BEGIN
+    sum := 0
+
+    
+    FOR i := 1 TO n1 DO // or FOR(i:=1 set1.length;i++)//
+        isDistinct := TRUE
+        FOR j := 1 TO n2 DO
+            IF set1[i] == set2[j] THEN
+                isDistinct := FALSE
+                BREAK
+            ENDIF
+        ENDFOR
+        IF isDistinct = TRUE THEN
+            sum := sum + set1[i]
+        ENDIF
+    ENDFOR
+
+    FOR i := 1 TO n2 DO
+        isDistinct := TRUE
+        FOR j := 1 TO n1 DO
+            IF set2[i] == set1[j] THEN
+                isDistinct := FALSE
+                BREAK
+            ENDIF
+        ENDFOR
+        IF isDistinct = TRUE THEN
+            sum := sum + set2[i]
+        ENDIF
+    ENDFOR
+
+    Write("Sum of distinct elements: " + sum)
+END
